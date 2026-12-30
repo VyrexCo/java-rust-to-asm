@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="422.0" prefWidth="940.0" xmlns="http://javafx.com/javafx/8.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.kochedykovdev.translator.MainController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <Button onAction="#onOpenClick" text="Открыть файл" />
+         <Button fx:id="translate" defaultButton="true" onAction="#onTranslateClick" text="Перевести в ASM" />
+
+         <Button fx:id="saveAsm" onAction="#onSaveClick" text="Сохранить .asm" />
+         <Label fx:id="fileName" />
+      </HBox>
+   </top>
+   <center>
+      <SplitPane dividerPositions="0.416">
+         <BorderPane.margin><Insets bottom="8.0" top="8.0" /></BorderPane.margin>
+         <TextArea fx:id="input" minWidth="170.0" promptText="Введите программу">
+            <font><Font name="Consolas" size="16.0" /></font>
+         </TextArea>
+         <TabPane fx:id="tabs" minWidth="260.0" tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Проверка">
+               <TextArea fx:id="result" editable="false" wrapText="true">
+                  <font><Font name="Consolas" size="16.0" /></font>
+               </TextArea>
+            </Tab>
+            <Tab text="Main.asm">
+               <TextArea fx:id="asmCode" editable="false">
+                  <font><Font name="Consolas" size="15.0" /></font>
+               </TextArea>
+            </Tab>
+            <Tab text="Лексемы">
+               <TextArea fx:id="tokens" editable="false">
+                  <font><Font name="Consolas" size="16.0" /></font>
+               </TextArea>
+            </Tab>
+            <Tab text="LL(1)">
+               <TextArea fx:id="rules" editable="false">
+                  <font><Font name="Consolas" size="16.0" /></font>
+               </TextArea>
+            </Tab>
+         </TabPane>
+      </SplitPane>
+   </center>
+   <bottom><Label fx:id="status" wrapText="true" /></bottom>
+   <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+</BorderPane>
